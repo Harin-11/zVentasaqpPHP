@@ -46,6 +46,7 @@ $familias=$logFamilia->cargar();
     <div class="container">
         <h1>Modificación de Categorías</h1>
         <hr>
+        <a href="../index.php" class="btn">Inicio</a>
         <a href="cargarcategorias.php" class="btn">Volver</a>
         <br><br>
         <?php
@@ -80,6 +81,7 @@ $familias=$logFamilia->cargar();
         ?>
         <div class="alert alert-error">
             <p>No se encontró la categoría especificada o no se proporcionó un ID válido.</p>
+            <a href="../index.php" class="btn">Inicio</a>
             <a href="cargarcategorias.php" class="btn">Volver a la lista</a>
         </div>
         <?php

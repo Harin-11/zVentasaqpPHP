@@ -10,6 +10,7 @@
     <div class="container">
         <h1>Módulo de Clientes</h1>
         <hr>
+        <a href="../index.php" class="btn">Inicio</a>
         <a href="guardarcliente.php" class="btn btn-success">Crear Nuevo</a>
         <?php
         require_once '../entidades/Cliente.php';

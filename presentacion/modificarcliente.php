@@ -42,6 +42,7 @@ if($id){
     <div class="container">
         <h1>Modificación de Clientes</h1>
         <hr>
+        <a href="../index.php" class="btn">Inicio</a>
         <a href="cargarclientes.php" class="btn">Volver</a>
         <br><br>
         <?php
@@ -67,6 +68,7 @@ if($id){
         ?>
         <div class="alert alert-error">
             <p>No se encontró el cliente especificado o no se proporcionó un ID válido.</p>
+            <a href="../index.php" class="btn">Inicio</a>
             <a href="cargarclientes.php" class="btn">Volver a la lista</a>
         </div>
         <?php

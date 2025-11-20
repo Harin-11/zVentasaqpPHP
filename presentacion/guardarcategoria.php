@@ -34,6 +34,7 @@ $familias=$logFamilia->cargar();
     <div class="container">
         <h1>Inserción de Categorías</h1>
         <hr>
+        <a href="../index.php" class="btn">Inicio</a>
         <a href="cargarcategorias.php" class="btn">Volver</a>
         <br><br>
         <form action="" method="post">
