@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Módulo de Familias</title>
+    <link rel="stylesheet" href="../assets/estilos.css">
 </head>
 <body>
-    <div>
+    <div class="container">
         <h1>Módulo de Familias</h1>
         <hr>
-        <a href="guardarfamilia.php">Crear Nuevo</a>
+        <a href="guardarfamilia.php" class="btn btn-success">Crear Nuevo</a>
         <?php
             require_once '../entidades/Familia.php';
             require_once '../interfaces/IFamilia.php';
@@ -17,14 +18,16 @@
             $log=new LFamilia();
             $familias= $log->cargar();
         ?>
-        <table border='1'>
+        <?php
+            if(count($familias) > 0){
+        ?>
+        <table>
             <thead>
                 <tr>
                     <th>Id</th>
                     <th>Nombre</th>
                     <th>Descripción</th>
-                    <th>Modificar</th>
-                    <th>Borrar</th>
+                    <th>Acciones</th>
                 </tr>
             </thead>
             <tbody>
@@ -32,18 +35,29 @@
                     foreach($familias as $fam){
                 ?> 
                 <tr>
-                    <td><?=$fam->getIdFamilia()?></td>
-                    <td><?=$fam->getNombre()?></td>
-                    <td><?=$fam->getDescripcion()?></td>
-
-                    <td><a href="modificarfamilia.php">Modificar</a></td>
-                    <td><a href="borrarfamilia.php?idfam=<?=$f[0]?>">Borrar</a></td>
+                    <td><?=htmlspecialchars($fam->getIdFamilia(), ENT_QUOTES, 'UTF-8')?></td>
+                    <td><?=htmlspecialchars($fam->getNombre(), ENT_QUOTES, 'UTF-8')?></td>
+                    <td><?=htmlspecialchars($fam->getDescripcion(), ENT_QUOTES, 'UTF-8')?></td>
+                    <td class="actions">
+                        <a href="modificarfamilia.php?idfam=<?=htmlspecialchars($fam->getIdFamilia(), ENT_QUOTES, 'UTF-8')?>" class="btn-edit">Modificar</a>
+                        <a href="borrarfamilia.php?idfam=<?=htmlspecialchars($fam->getIdFamilia(), ENT_QUOTES, 'UTF-8')?>" class="btn-delete">Borrar</a>
+                    </td>
                 </tr>
                 <?php
                     }       
                 ?>
             </tbody>
         </table>
+        <?php
+            } else {
+        ?>
+        <div class="alert">
+            <p>No hay familias registradas. <a href="guardarfamilia.php" class="btn btn-success">Crear la primera</a></p>
+        </div>
+        <?php
+            }
+        ?>
     </div>
+    <script src="../assets/script.js"></script>
 </body>
 </html>
