@@ -6,6 +6,7 @@
             $password='';
             $cn=new PDO($url, $user, $password);
             $cn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            $cn->setAttribute(PDO::MYSQL_ATTR_USE_BUFFERED_QUERY, true);
             return $cn;
         }
     }
