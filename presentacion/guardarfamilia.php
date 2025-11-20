@@ -1,18 +1,19 @@
 <?php
-    require_once '../entidades/Familia.php';
-    require_once '../interfaces/IFamilia.php';
-    require_once '../logica/LFamilia.php';
-    if($_POST){
-        if(!empty($_POST['txtNom']) && !empty($_POST['txtDes'])){
-            $fam=new Familia();
-            $fam->setNombre(trim($_POST['txtNom']));
-            $fam->setDescripcion(trim($_POST['txtDes']));
-            $log=new LFamilia();
-            $log->guardar($fam);
-            header('Location: cargarfamilias.php');
-            exit();
-        }
+require_once '../entidades/Familia.php';
+require_once '../interfaces/IFamilia.php';
+require_once '../logica/LFamilia.php';
+
+if($_POST){
+    if(!empty($_POST['txtNom']) && !empty($_POST['txtDes'])){
+        $fam=new Familia();
+        $fam->setNombre(trim($_POST['txtNom']));
+        $fam->setDescripcion(trim($_POST['txtDes']));
+        $log=new LFamilia();
+        $log->guardar($fam);
+        header('Location: cargarfamilias.php');
+        exit();
     }
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">

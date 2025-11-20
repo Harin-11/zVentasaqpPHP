@@ -12,14 +12,14 @@
         <hr>
         <a href="guardarcliente.php" class="btn btn-success">Crear Nuevo</a>
         <?php
-            require_once '../entidades/Cliente.php';
-            require_once '../interfaces/ICliente.php';
-            require_once '../logica/LCliente.php';
-            $log=new LCliente();
-            $clientes= $log->cargar();
+        require_once '../entidades/Cliente.php';
+        require_once '../interfaces/ICliente.php';
+        require_once '../logica/LCliente.php';
+        $log=new LCliente();
+        $clientes=$log->cargar();
         ?>
         <?php
-            if(count($clientes) > 0){
+        if(count($clientes) > 0){
         ?>
         <table>
             <thead>
@@ -33,8 +33,8 @@
             </thead>
             <tbody>
                 <?php
-                    foreach($clientes as $cli){
-                ?> 
+                foreach($clientes as $cli){
+                ?>
                 <tr>
                     <td><?=htmlspecialchars($cli->getIdCliente(), ENT_QUOTES, 'UTF-8')?></td>
                     <td><?=htmlspecialchars($cli->getNombres(), ENT_QUOTES, 'UTF-8')?></td>
@@ -46,21 +46,20 @@
                     </td>
                 </tr>
                 <?php
-                    }       
+                }
                 ?>
             </tbody>
         </table>
         <?php
-            } else {
+        } else {
         ?>
         <div class="alert">
             <p>No hay clientes registrados. <a href="guardarcliente.php" class="btn btn-success">Crear el primero</a></p>
         </div>
         <?php
-            }
+        }
         ?>
     </div>
     <script src="../assets/script.js"></script>
 </body>
 </html>
-

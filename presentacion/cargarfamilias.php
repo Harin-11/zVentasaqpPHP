@@ -12,14 +12,14 @@
         <hr>
         <a href="guardarfamilia.php" class="btn btn-success">Crear Nuevo</a>
         <?php
-            require_once '../entidades/Familia.php';
-            require_once '../interfaces/IFamilia.php';
-            require_once '../logica/LFamilia.php';
-            $log=new LFamilia();
-            $familias= $log->cargar();
+        require_once '../entidades/Familia.php';
+        require_once '../interfaces/IFamilia.php';
+        require_once '../logica/LFamilia.php';
+        $log=new LFamilia();
+        $familias=$log->cargar();
         ?>
         <?php
-            if(count($familias) > 0){
+        if(count($familias) > 0){
         ?>
         <table>
             <thead>
@@ -32,8 +32,8 @@
             </thead>
             <tbody>
                 <?php
-                    foreach($familias as $fam){
-                ?> 
+                foreach($familias as $fam){
+                ?>
                 <tr>
                     <td><?=htmlspecialchars($fam->getIdFamilia(), ENT_QUOTES, 'UTF-8')?></td>
                     <td><?=htmlspecialchars($fam->getNombre(), ENT_QUOTES, 'UTF-8')?></td>
@@ -44,18 +44,18 @@
                     </td>
                 </tr>
                 <?php
-                    }       
+                }
                 ?>
             </tbody>
         </table>
         <?php
-            } else {
+        } else {
         ?>
         <div class="alert">
             <p>No hay familias registradas. <a href="guardarfamilia.php" class="btn btn-success">Crear la primera</a></p>
         </div>
         <?php
-            }
+        }
         ?>
     </div>
     <script src="../assets/script.js"></script>

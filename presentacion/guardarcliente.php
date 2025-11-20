@@ -1,19 +1,20 @@
 <?php
-    require_once '../entidades/Cliente.php';
-    require_once '../interfaces/ICliente.php';
-    require_once '../logica/LCliente.php';
-    if($_POST){
-        if(!empty($_POST['txtNom']) && !empty($_POST['txtApe']) && !empty($_POST['txtDni'])){
-            $cli=new Cliente();
-            $cli->setNombres(trim($_POST['txtNom']));
-            $cli->setApellidos(trim($_POST['txtApe']));
-            $cli->setDni(trim($_POST['txtDni']));
-            $log=new LCliente();
-            $log->guardar($cli);
-            header('Location: cargarclientes.php');
-            exit();
-        }
+require_once '../entidades/Cliente.php';
+require_once '../interfaces/ICliente.php';
+require_once '../logica/LCliente.php';
+
+if($_POST){
+    if(!empty($_POST['txtNom']) && !empty($_POST['txtApe']) && !empty($_POST['txtDni'])){
+        $cli=new Cliente();
+        $cli->setNombres(trim($_POST['txtNom']));
+        $cli->setApellidos(trim($_POST['txtApe']));
+        $cli->setDni(trim($_POST['txtDni']));
+        $log=new LCliente();
+        $log->guardar($cli);
+        header('Location: cargarclientes.php');
+        exit();
     }
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -47,4 +48,3 @@
     <script src="../assets/script.js"></script>
 </body>
 </html>
-

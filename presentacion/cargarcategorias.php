@@ -12,16 +12,16 @@
         <hr>
         <a href="guardarcategoria.php" class="btn btn-success">Crear Nuevo</a>
         <?php
-            require_once '../entidades/Categoria.php';
-            require_once '../interfaces/ICategoria.php';
-            require_once '../logica/LCategoria.php';
-            $log=new LCategoria();
-            $categorias= $log->cargar();
-            $totalCategorias=count($categorias);
+        require_once '../entidades/Categoria.php';
+        require_once '../interfaces/ICategoria.php';
+        require_once '../logica/LCategoria.php';
+        $log=new LCategoria();
+        $categorias=$log->cargar();
+        $totalCategorias=count($categorias);
         ?>
         <p style="margin: 15px 0; color: #666;">Total de categorías: <strong><?=$totalCategorias?></strong></p>
         <?php
-            if($totalCategorias > 0){
+        if($totalCategorias > 0){
         ?>
         <table>
             <thead>
@@ -34,9 +34,9 @@
             </thead>
             <tbody>
                 <?php
-                    foreach($categorias as $cat){
-                        $familiaNombre=isset($cat->familiaNombre) ? $cat->familiaNombre : 'N/A';
-                ?> 
+                foreach($categorias as $cat){
+                    $familiaNombre=isset($cat->familiaNombre) ? $cat->familiaNombre : 'N/A';
+                ?>
                 <tr>
                     <td><?=htmlspecialchars($cat->getIdCategoria(), ENT_QUOTES, 'UTF-8')?></td>
                     <td><?=htmlspecialchars($cat->getNombre(), ENT_QUOTES, 'UTF-8')?></td>
@@ -47,21 +47,20 @@
                     </td>
                 </tr>
                 <?php
-                    }       
+                }
                 ?>
             </tbody>
         </table>
         <?php
-            } else {
+        } else {
         ?>
         <div class="alert">
             <p>No hay categorías registradas. <a href="guardarcategoria.php" class="btn btn-success">Crear la primera</a></p>
         </div>
         <?php
-            }
+        }
         ?>
     </div>
     <script src="../assets/script.js"></script>
 </body>
 </html>
-

@@ -1,32 +1,33 @@
 <?php
-    require_once '../entidades/Familia.php';
-    require_once '../interfaces/IFamilia.php';
-    require_once '../logica/LFamilia.php';
-    $log=new LFamilia();
-    
-    if($_POST){
-        if(!empty($_POST['txtNom']) && !empty($_POST['txtDes']) && !empty($_POST['txtId'])){
-            $id=filter_var($_POST['txtId'], FILTER_VALIDATE_INT);
-            if($id !== false){
-                $fam=new Familia();
-                $fam->setIdFamilia($id);
-                $fam->setNombre(trim($_POST['txtNom']));
-                $fam->setDescripcion(trim($_POST['txtDes']));
-                $log->modificar($fam);
-                header('Location: cargarfamilias.php');
-                exit();
-            }
-        }
-    }
-    
-    $id=$_GET['idfam'] ?? '';
-    $fam=null;
-    if($id){
-        $id=filter_var($id, FILTER_VALIDATE_INT);
+require_once '../entidades/Familia.php';
+require_once '../interfaces/IFamilia.php';
+require_once '../logica/LFamilia.php';
+
+$log=new LFamilia();
+
+if($_POST){
+    if(!empty($_POST['txtNom']) && !empty($_POST['txtDes']) && !empty($_POST['txtId'])){
+        $id=filter_var($_POST['txtId'], FILTER_VALIDATE_INT);
         if($id !== false){
-            $fam=$log->buscarPorId($id);
+            $fam=new Familia();
+            $fam->setIdFamilia($id);
+            $fam->setNombre(trim($_POST['txtNom']));
+            $fam->setDescripcion(trim($_POST['txtDes']));
+            $log->modificar($fam);
+            header('Location: cargarfamilias.php');
+            exit();
         }
     }
+}
+
+$id=$_GET['idfam'] ?? '';
+$fam=null;
+if($id){
+    $id=filter_var($id, FILTER_VALIDATE_INT);
+    if($id !== false){
+        $fam=$log->buscarPorId($id);
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -43,7 +44,7 @@
         <a href="cargarfamilias.php" class="btn">Volver</a>
         <br><br>
         <?php
-            if($fam){
+        if($fam){
         ?>
         <form action="" method="post">
             <input type="hidden" name="txtId" value="<?=htmlspecialchars($fam->getIdFamilia(), ENT_QUOTES, 'UTF-8')?>">
@@ -58,14 +59,14 @@
             </div>
         </form>
         <?php
-            } else {
+        } else {
         ?>
         <div class="alert alert-error">
             <p>No se encontró la familia especificada o no se proporcionó un ID válido.</p>
             <a href="cargarfamilias.php" class="btn">Volver a la lista</a>
         </div>
         <?php
-            }
+        }
         ?>
     </div>
     <script src="../assets/script.js"></script>
