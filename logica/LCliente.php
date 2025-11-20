@@ -80,5 +80,37 @@ class LCliente implements ICliente{
         }
         return null;
     }
+
+    public function cargarPaginado($pagina=1, $porPagina=10){
+        $db=new DB();
+        $cn=$db->conectar();
+        $offset=($pagina - 1) * $porPagina;
+        $sql="select * from cliente ORDER BY idcliente LIMIT :limit OFFSET :offset";
+        $ps=$cn->prepare($sql);
+        $ps->bindValue(':limit', (int)$porPagina, PDO::PARAM_INT);
+        $ps->bindValue(':offset', (int)$offset, PDO::PARAM_INT);
+        $ps->execute();
+        $filas=$ps->fetchAll(PDO::FETCH_NUM);
+        $clientes=array();
+        foreach($filas as $f){
+            $cli=new Cliente();
+            $cli->setIdCliente($f[0]);
+            $cli->setNombres($f[1]);
+            $cli->setApellidos($f[2]);
+            $cli->setDni($f[3]);
+            array_push($clientes, $cli);
+        }
+        return $clientes;
+    }
+
+    public function contarTotal(){
+        $db=new DB();
+        $cn=$db->conectar();
+        $sql="select count(*) from cliente";
+        $ps=$cn->prepare($sql);
+        $ps->execute();
+        $resultado=$ps->fetch(PDO::FETCH_NUM);
+        return (int)$resultado[0];
+    }
 }
 ?>

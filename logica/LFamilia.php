@@ -74,5 +74,36 @@ class LFamilia implements IFamilia{
         }
         return null;
     }
+
+    public function cargarPaginado($pagina=1, $porPagina=10){
+        $db=new DB();
+        $cn=$db->conectar();
+        $offset=($pagina - 1) * $porPagina;
+        $sql="select * from familia ORDER BY idfamilia LIMIT :limit OFFSET :offset";
+        $ps=$cn->prepare($sql);
+        $ps->bindValue(':limit', (int)$porPagina, PDO::PARAM_INT);
+        $ps->bindValue(':offset', (int)$offset, PDO::PARAM_INT);
+        $ps->execute();
+        $filas=$ps->fetchAll(PDO::FETCH_NUM);
+        $familias=array();
+        foreach($filas as $f){
+            $fam=new Familia();
+            $fam->setIdFamilia($f[0]);
+            $fam->setNombre($f[1]);
+            $fam->setDescripcion($f[2]);
+            array_push($familias, $fam);
+        }
+        return $familias;
+    }
+
+    public function contarTotal(){
+        $db=new DB();
+        $cn=$db->conectar();
+        $sql="select count(*) from familia";
+        $ps=$cn->prepare($sql);
+        $ps->execute();
+        $resultado=$ps->fetch(PDO::FETCH_NUM);
+        return (int)$resultado[0];
+    }
 }
 ?>
