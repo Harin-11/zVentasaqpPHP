@@ -8,7 +8,7 @@
 </head>
 <body>
     <div class="container">
-        <h1>Sistema de Ventas</h1>
+        <h1>Sistema de Ventas AQP</h1>
         <hr>
         <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 30px;">
             <a href="presentacion/cargarfamilias.php" class="btn" style="flex: 1; min-width: 200px; text-align: center; padding: 30px; font-size: 20px;">
